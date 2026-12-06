@@ -248,6 +248,31 @@
   pointer-events: auto;
 }
 
+/* On wider screens the greeting opens beside the robot instead of on
+   top of the hero stage, so it never covers the live code window. */
+@media (min-width: 721px) {
+  .a-bubble {
+    left: calc(100% + 16px);
+    bottom: 6px;
+    transform: translateX(-10px) scale(0.96);
+    transform-origin: left bottom;
+  }
+
+  .amora-assistant[data-open="true"] .a-bubble {
+    transform: none;
+  }
+
+  .a-bubble::after {
+    left: -7px;
+    bottom: 18px;
+    border: 0;
+    border-left: 1px solid rgba(185, 247, 42, 0.26);
+    border-bottom: 1px solid rgba(185, 247, 42, 0.26);
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 3px;
+  }
+}
+
 .a-bubble-head {
   position: relative;
   display: flex;

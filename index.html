@@ -13,7 +13,10 @@
   <link rel="preload" href="assets/fonts/vazirmatn-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/vazirmatn-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="premium.css">
+  <link rel="stylesheet" href="code-art.css">
   <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="motion.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -29,8 +32,12 @@
     <nav class="nav" id="site-nav" aria-label="منوی اصلی">
       <a class="active" href="#home" aria-current="page">خانه</a>
       <a href="#services">خدمات</a>
+      <a href="portfolio.html">نمونه کارها</a>
+      <a href="builder.html">سایت‌ساز</a>
       <a href="#process">فرایند</a>
       <a href="#about">درباره ما</a>
+      <a href="management.html">مدیریت</a>
+      <a href="chat.html">چت</a>
     </nav>
 
     <a class="header-cta" href="#services">
@@ -175,7 +182,7 @@
           </span>
         </div>
 
-        <div class="float-card float-code" aria-hidden="true">
+        <div class="float-card float-code" data-code-art="hero" aria-hidden="true">
           <span class="code-dots"><i></i><i></i><i></i></span>
           <pre><code><span class="c-lime">$</span> npm run build
 <span class="c-cyan">✓</span> ready in 1.2s</code></pre>
@@ -277,6 +284,67 @@
       </div>
     </section>
 
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="section-heading reveal">
+        <div class="heading-main">
+          <span class="section-kicker">چرا AMORA</span>
+          <h2 id="why-title">چیزی بیشتر از <span>یک سایت</span></h2>
+        </div>
+        <p>ما محصولی می‌سازیم که بعد از تحویل هم قابل اتکا بماند؛ از معماری و کد تا پشتیبانی.</p>
+      </div>
+
+      <div class="why-grid" data-stagger>
+        <article class="why-card why-card--wide reveal">
+          <div class="why-copy">
+            <span class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg>
+            </span>
+            <h3>کد تمیز، عمر طولانی</h3>
+            <p>کدی که می‌خوانیم و تست می‌کنیم؛ سال‌ها بعد هم بدون دردسر توسعه می‌خورد.</p>
+          </div>
+          <div class="why-code" data-code-art="why" aria-hidden="true">
+            <span class="why-code-dots"><i></i><i></i><i></i></span>
+            <span class="why-code-line"></span>
+            <span class="why-code-line"></span>
+            <span class="why-code-line"></span>
+            <span class="why-code-line"></span>
+          </div>
+        </article>
+
+        <article class="why-card reveal">
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <h3>تحویل دقیق</h3>
+          <p>محدوده و زمان‌بندی از ابتدا روشن است؛ بدون غافلگیری.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>پشتیبانی واقعی</h3>
+          <p>بعد از تحویل هم در دسترسیم؛ به‌روزرسانی و پایش مداوم.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+          </span>
+          <h3>معماری مقیاس‌پذیر</h3>
+          <p>محصول با رشد کسب‌وکار تو بزرگ می‌شود، نه اینکه از نو ساخته شود.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 0-3.2 6.4L21 20l-1.2-4.2A7.9 7.9 0 0 0 20 12Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg>
+          </span>
+          <h3>ارتباط شفاف</h3>
+          <p>در هر مرحله می‌دانی پروژه کجاست و قدم بعدی چیست.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="process" id="process">
       <div class="section-heading reveal">
         <div class="heading-main">
@@ -308,16 +376,84 @@
           <p>انتشار، آموزش و همراهی مداوم پس از تحویل.</p>
         </li>
       </ol>
+
+      <div class="process-terminal reveal" data-code-art="deploy" aria-hidden="true"></div>
     </section>
 
     <section class="about" id="about">
       <div class="about-visual" aria-hidden="true">
-        <div class="about-orbit">
-          <span class="about-ring ring-outer"></span>
-          <span class="about-ring ring-inner"></span>
-          <span class="orbit-dot dot-one"></span>
-          <span class="orbit-dot dot-two"></span>
-          <div class="about-sphere"><span class="sphere-lines"></span></div>
+        <div class="about-console">
+          <div class="console-bar">
+            <span class="console-dots"><i></i><i></i><i></i></span>
+            <span class="console-title">AMORA <strong>CORE</strong></span>
+            <span class="console-live"><i></i>فعال</span>
+          </div>
+
+          <div class="about-stage">
+            <span class="stage-aurora"></span>
+            <span class="stage-floor"></span>
+
+            <div class="core-orbit">
+              <span class="core-ring core-ring--one"></span>
+              <span class="core-ring core-ring--two"></span>
+              <span class="core-ring core-ring--three"></span>
+              <span class="core-sat core-sat--one"><i></i></span>
+              <span class="core-sat core-sat--two"><i></i></span>
+              <span class="core-sat core-sat--three"><i></i></span>
+            </div>
+
+            <div class="about-core">
+              <span class="core-aura"></span>
+              <div class="core-body">
+                <span class="core-sheen"></span>
+                <span class="core-mark">
+                  <svg viewBox="0 0 64 64" focusable="false">
+                    <defs>
+                      <linearGradient id="coreMarkGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#efffb6"/>
+                        <stop offset=".55" stop-color="#b9f72a"/>
+                        <stop offset="1" stop-color="#79e8ff"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="16" y="16" width="32" height="32" rx="6" transform="rotate(45 32 32)" fill="rgba(185,247,42,.07)" stroke="url(#coreMarkGrad)" stroke-width="2"/>
+                    <rect x="24" y="24" width="16" height="16" rx="4" transform="rotate(45 32 32)" fill="url(#coreMarkGrad)" opacity=".92"/>
+                    <circle cx="32" cy="32" r="2.4" fill="#081005"/>
+                  </svg>
+                </span>
+              </div>
+              <span class="core-pulse"></span>
+              <span class="core-pulse core-pulse--late"></span>
+            </div>
+
+            <div class="core-chip core-chip--design">
+              <span class="core-chip-icon">
+                <svg viewBox="0 0 24 24"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>
+              </span>
+              <span class="core-chip-text"><strong>طراحی</strong><small>رابط و تجربه</small></span>
+            </div>
+
+            <div class="core-chip core-chip--code">
+              <span class="core-chip-icon">
+                <svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+              </span>
+              <span class="core-chip-text"><strong>توسعه</strong><small>وب و نرم‌افزار</small></span>
+            </div>
+
+            <div class="core-chip core-chip--support">
+              <span class="core-chip-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="core-chip-text"><strong>پشتیبانی</strong><small>پایدار و امن</small></span>
+            </div>
+          </div>
+
+          <div class="console-foot">
+            <span class="console-prompt">
+              <span class="console-caret">&gt;</span>
+              <span>از ایده تا محصول</span>
+            </span>
+            <div class="console-code" data-code-art="theme" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
 
@@ -347,6 +483,31 @@
         </a>
       </div>
     </section>
+
+    <section class="final-section" id="start" aria-labelledby="final-title">
+      <div class="final-cta reveal">
+        <span class="final-cta-ring final-cta-ring--a" aria-hidden="true"></span>
+        <span class="final-cta-ring final-cta-ring--b" aria-hidden="true"></span>
+        <div class="final-cta-inner">
+          <span class="section-kicker">شروع همکاری</span>
+          <h2 id="final-title">پروژه‌ی بعدی، <span>با AMORA</span></h2>
+          <p>ایده‌ات را بگو؛ مسیر فنی، طراحی و تحویل را با هم شفاف می‌کنیم و قدم‌به‌قدم پیش می‌رویم.</p>
+          <div class="final-actions">
+            <a class="primary-button" href="#services">
+              <span>مشاهده خدمات</span>
+              <span class="button-orb">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+            <a class="text-button" href="management.html">
+              آشنایی با تیم AMORA
+              <span class="text-button-line"></span>
+            </a>
+          </div>
+          <p class="final-note">طراحی اختصاصی · کد تمیز · پشتیبانی واقعی</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -357,9 +518,13 @@
       </a>
 
       <nav class="footer-nav" aria-label="منوی پاورقی">
+        <a href="#why">چرا AMORA</a>
         <a href="#services">خدمات</a>
+        <a href="portfolio.html">نمونه کارها</a>
         <a href="#process">فرایند</a>
+        <a href="builder.html">سایت‌ساز</a>
         <a href="#about">درباره ما</a>
+        <a href="chat.html">چت</a>
       </nav>
 
       <a class="back-top" href="#home" aria-label="بازگشت به بالا">
@@ -375,5 +540,35 @@
 
   <script src="script.js"></script>
   <script src="assistant.js"></script>
+  <script src="code-art.js"></script>
+  <script>
+    (() => {
+      const consoleEl = document.querySelector(".about-console");
+      if (!consoleEl) return;
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const maxTilt = 4;
+      const reset = () => {
+        consoleEl.style.setProperty("--tilt-x", "0deg");
+        consoleEl.style.setProperty("--tilt-y", "0deg");
+        consoleEl.style.setProperty("--mx", "72%");
+        consoleEl.style.setProperty("--my", "4%");
+      };
+
+      consoleEl.addEventListener("pointermove", (event) => {
+        const rect = consoleEl.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        consoleEl.style.setProperty("--tilt-x", `${(-y * maxTilt).toFixed(2)}deg`);
+        consoleEl.style.setProperty("--tilt-y", `${(x * maxTilt).toFixed(2)}deg`);
+        consoleEl.style.setProperty("--mx", `${((x + 0.5) * 100).toFixed(1)}%`);
+        consoleEl.style.setProperty("--my", `${((y + 0.5) * 100).toFixed(1)}%`);
+      });
+
+      consoleEl.addEventListener("pointerleave", reset);
+      reset();
+    })();
+  </script>
 </body>
 </html>

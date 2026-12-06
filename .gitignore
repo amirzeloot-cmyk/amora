@@ -1,1 +1,6 @@
 _backup/
+browserless/
+.freebuff/
+node_modules/
+.env
+.env.*

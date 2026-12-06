@@ -1,0 +1,139 @@
+/* =========================================================
+   AMORA · motion policy
+   One place that decides what moves and what stays still.
+
+   The previous build had 60+ decorative loops running forever
+   (floating cards, spinning rings, pulsing dots, marquees).
+   They competed with each other and with the content. This
+   layer removes every non-functional loop and leaves motion
+   for three things only:
+
+     1. scroll reveals + hover micro-interactions
+     2. the live code editor (code-art.js)
+     3. functional feedback (chat typing dots, page transitions)
+
+   Nothing here changes layout, content or markup.
+   ========================================================= */
+
+/* ---------- ambient loops ---------- */
+
+.aurora-1,
+.aurora-2,
+.aurora-3,
+.eyebrow-dot,
+.stage-halo,
+.ring-one,
+.ring-two,
+.bot-ground-shadow,
+.bot-svg,
+.eye-core,
+.float-status,
+.status-dot,
+.float-code,
+.chip-one,
+.chip-two,
+.chip-three,
+.scroll-cue span,
+.ring-inner,
+.about-sphere,
+.sphere-lines,
+.mp-orbit,
+.mp-orbit::after,
+.mp-scroll-line::after,
+.title-accent,
+.section-heading h2 span,
+.about h2 span,
+.mp-head h2 span,
+.mp-cta h2 span,
+.why h2 span,
+.final-cta h2 span,
+.mp-title-accent,
+.stage::before,
+.stage::after,
+.about-orbit::after,
+.console-live i,
+.core-ring--one::before,
+.core-ring--two,
+.core-ring--three::before,
+.core-sat,
+.about-core,
+.about-core::before,
+.core-aura,
+.core-body::after,
+.core-sheen,
+.core-mark::before,
+.core-mark::after,
+.core-pulse,
+.core-chip,
+.console-cursor,
+.final-cta-ring--a,
+.final-cta-ring--b,
+.chat-aurora-orb,
+.chat-peer-avatar::before,
+.chat-status-dot::after,
+.chat-empty-orb,
+.chat-empty-orb::after {
+  animation: none !important;
+}
+
+/* The assistant keeps its interaction language (gaze, hover,
+   one-shot wave/peek) but stops idling. Its mood reactions
+   are more specific selectors, so they still play while the
+   assistant is actually speaking. */
+
+.a-bot-float,
+.a-jet,
+.a-antenna-light,
+.a-eyes,
+.a-live {
+  animation: none;
+}
+
+/* ---------- ticker: marquee → quiet strip ---------- */
+
+.ticker {
+  height: auto;
+  min-height: 74px;
+  padding-block: 18px;
+}
+
+.ticker-track {
+  width: 100%;
+  animation: none !important;
+  transform: none !important;
+  justify-content: center;
+  will-change: auto;
+}
+
+.ticker-group {
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-right: 0;
+  row-gap: 10px;
+}
+
+.ticker-group[aria-hidden="true"] {
+  display: none;
+}
+
+.ticker::before,
+.ticker::after {
+  display: none;
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-caret {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  .ca-line,
+  .ca-log,
+  .ca-output,
+  .ca-preview-card,
+  .ca-preview-card * {
+    transition: none !important;
+  }
+}

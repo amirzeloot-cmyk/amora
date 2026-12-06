@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06070b">
+  <meta name="description" content="AMORA؛ گفتگوی با دستیار هوشمند آرمو — طراحی وب و اپلیکیشن، نرم‌افزار سفارشی، مشاوره فناوری و پشتیبانی.">
+  <meta property="og:title" content="چت با آرمو | AMORA">
+  <meta property="og:description" content="گفتگوی تخصصی با دستیار هوشمند AMORA؛ از طراحی تا توسعه و پشتیبانی.">
+  <meta property="og:type" content="website">
+  <title>چت با آرمو | AMORA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2306070b'/%3E%3Crect x='19' y='19' width='26' height='26' rx='6' transform='rotate(45 32 32)' fill='none' stroke='%23b9f72a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23b9f72a'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/vazirmatn-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/vazirmatn-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="premium.css">
+  <link rel="stylesheet" href="chat.css">
+  <link rel="stylesheet" href="motion.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="header">
+    <a class="brand" href="index.html#home" aria-label="AMORA — صفحه اصلی">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+      <span class="brand-text">AMORA</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="منوی اصلی">
+      <a href="index.html#home">خانه</a>
+      <a href="index.html#services">خدمات</a>
+      <a href="portfolio.html">نمونه کارها</a>
+      <a href="builder.html">سایت‌ساز</a>
+      <a href="index.html#process">فرایند</a>
+      <a href="index.html#about">درباره ما</a>
+      <a href="management.html">مدیریت</a>
+      <a class="active" href="chat.html">چت</a>
+    </nav>
+
+    <a class="header-cta" href="index.html#services">
+      <span>شروع همکاری</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="باز کردن منو">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main" class="chat-main">
+    <h1 class="chat-visually-hidden">چت با دستیار هوشمند آرمو</h1>
+
+    <div class="chat-aurora" aria-hidden="true">
+      <span class="chat-aurora-orb chat-aurora-orb--lime"></span>
+      <span class="chat-aurora-orb chat-aurora-orb--violet"></span>
+      <span class="chat-aurora-orb chat-aurora-orb--cyan"></span>
+      <span class="chat-aurora-grid"></span>
+    </div>
+
+    <div class="chat-shell">
+      <section class="chat-card reveal" id="chat" aria-label="گفتگو با دستیار آرمو">
+        <header class="chat-head">
+          <div class="chat-peer">
+            <span class="chat-peer-avatar" aria-hidden="true">
+              <svg viewBox="0 0 140 150" focusable="false">
+                <defs>
+                  <linearGradient id="chatShell" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#3b4368"/>
+                    <stop offset="1" stop-color="#0d0f1c"/>
+                  </linearGradient>
+                  <linearGradient id="chatScreen" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0f1422"/>
+                    <stop offset="1" stop-color="#070911"/>
+                  </linearGradient>
+                  <filter id="chatGlow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="2.4" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <path d="M70 3v8" stroke="#7f85a6" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="70" cy="4" r="4" fill="#b9f72a" filter="url(#chatGlow)"/>
+                <rect x="24" y="14" width="92" height="56" rx="20" fill="url(#chatShell)" stroke="#8a90b3" stroke-width="3.5"/>
+                <rect x="33" y="23" width="74" height="38" rx="14" fill="url(#chatScreen)" stroke="#454c6d" stroke-width="2.5"/>
+                <circle cx="50" cy="42" r="7" fill="#141a2c"/>
+                <circle cx="50" cy="42" r="3.2" fill="#b9f72a" filter="url(#chatGlow)"/>
+                <circle cx="90" cy="42" r="7" fill="#141a2c"/>
+                <circle cx="90" cy="42" r="3.2" fill="#b9f72a" filter="url(#chatGlow)"/>
+                <path d="M62 52q8 5 16 0" stroke="#b9f72a" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/>
+              </svg>
+            </span>
+            <div class="chat-peer-meta">
+              <div class="chat-peer-title">
+                <h2 class="chat-peer-name">آرمو</h2>
+                <span class="chat-verified" title="دستیار رسمی AMORA">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.4 4.4L19 7.5"/></svg>
+                </span>
+              </div>
+              <p class="chat-peer-status">
+                <span class="chat-status-dot" aria-hidden="true"></span>
+                <span class="chat-status-online">آنلاین</span>
+                <span class="chat-status-sep" aria-hidden="true"></span>
+                <span>پاسخ در چند ثانیه</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="chat-head-actions">
+            <button class="chat-action" id="chat-backup-btn" type="button" title="دانلود نسخهٔ پشتیبان گفتگو">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/><path d="M12 3v8l-3-3 3-3M8 11h8"/></svg>
+              <span>پشتیبان</span>
+            </button>
+            <button class="chat-action chat-action--danger" id="chat-clear-btn" type="button" title="پاک‌کردن گفتگو">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>
+              <span>پاک</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="گفتگو با دستیار آرمو"></div>
+
+        <div class="chat-quick-wrap">
+          <span class="chat-quick-label">پیشنهاد سریع</span>
+          <div class="chat-quick" id="chat-quick" aria-label="پیام‌های پیشنهادی"></div>
+        </div>
+
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <label class="chat-label" for="chat-input">پیام به آرمو</label>
+          <div class="chat-composer">
+            <span class="chat-composer-spark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+            </span>
+            <input class="chat-input" id="chat-input" type="text" dir="auto" enterkeyhint="send" placeholder="پیام خودتان را بنویسید..." aria-label="پیام چت" />
+            <span class="chat-enter-hint" aria-hidden="true">
+              <kbd>Enter</kbd>
+              <span>ارسال</span>
+            </span>
+            <button class="chat-send" id="chat-send" type="submit" aria-label="ارسال پیام">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg>
+            </button>
+          </div>
+          <p class="chat-footnote">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>گفتگو فقط در مرورگر شما ذخیره می‌شود.</span>
+          </p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="index.html#home" aria-label="AMORA — بازگشت به صفحه اصلی">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span class="brand-text">AMORA</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="منوی پاورقی">
+        <a href="index.html#services">خدمات</a>
+        <a href="portfolio.html">نمونه کارها</a>
+        <a href="builder.html">سایت‌ساز</a>
+        <a href="index.html#process">فرایند</a>
+        <a href="index.html#about">درباره ما</a>
+        <a href="chat.html">چت</a>
+      </nav>
+
+      <a class="back-top" href="#chat" aria-label="بازگشت به بالای صفحه">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year">۱۴۰۵</span> AMORA — همه‌ی حقوق محفوظ است.</p>
+      <p class="footer-note">طراحی و توسعه با دقت</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>document.body.classList.add("chat-page");</script>
+  <script src="chat.js"></script>
+</body>
+</html>

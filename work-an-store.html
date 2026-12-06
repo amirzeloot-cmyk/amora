@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06070b">
+  <meta name="description" content="مطالعهٔ پروژهٔ A·N STORE؛ فروشگاه آنلاین جم و آیتم بازی با بک‌اند Python، قیمت‌گذاری لحظه‌ای، پرداخت امن و پنل مدیریت.">
+  <meta property="og:title" content="A·N STORE — مطالعهٔ پروژه | AMORA">
+  <meta property="og:description" content="فروشگاه چندبازی با ۱۶ سرویس، تحویل با Player ID، قیمت‌گذاری بر اساس نرخ دلار و پنل مدیریت اختصاصی.">
+  <meta property="og:type" content="article">
+  <title>A·N STORE — فروشگاه بازی | AMORA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2306070b'/%3E%3Crect x='19' y='19' width='26' height='26' rx='6' transform='rotate(45 32 32)' fill='none' stroke='%23b9f72a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23b9f72a'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/vazirmatn-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/vazirmatn-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/vazirmatn-black.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="premium.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="motion.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="header">
+    <a class="brand" href="index.html#home" aria-label="AMORA — صفحه اصلی">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+      <span class="brand-text">AMORA</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="منوی اصلی">
+      <a href="index.html#home">خانه</a>
+      <a href="index.html#services">خدمات</a>
+      <a class="active" href="portfolio.html" aria-current="page">نمونه کارها</a>
+      <a href="builder.html">سایت‌ساز</a>
+      <a href="index.html#process">فرایند</a>
+      <a href="index.html#about">درباره ما</a>
+      <a href="management.html">مدیریت</a>
+      <a href="chat.html">چت</a>
+    </nav>
+
+    <a class="header-cta" href="index.html#services">
+      <span>شروع همکاری</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="باز کردن منو">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main" class="wd wd--an">
+    <section class="wd-hero">
+      <div class="wd-hero-inner">
+        <a class="wd-back" href="portfolio.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          بازگشت به نمونه کارها
+        </a>
+
+        <div>
+          <span class="wd-badge">CASE STUDY · E-COMMERCE</span>
+          <h1 class="wd-title">A·N STORE<span>فروشگاه جم و آیتم بازی‌ها</span></h1>
+          <p class="wd-sub">فروشگاه چندبازی با بک‌اند واقعی، قیمت‌گذاری لحظه‌ای و پنل مدیریت اختصاصی</p>
+          <p class="wd-lead">
+            یک فروشگاه کامل برای خرید یوسی، جم، آیتم و سرویس‌های تلگرام؛ طراحی‌شده تا کاربر بدون رمز اکانت، با آیدی خودش سفارش ثبت کند و وضعیت واقعی آن را با کد پیگیری ببیند.
+          </p>
+
+          <dl class="wd-meta">
+            <div><dt>سال</dt><dd>۲۰۲۵</dd></div>
+            <div><dt>دسته</dt><dd>فروشگاه آنلاین</dd></div>
+            <div><dt>پلتفرم</dt><dd>وب / PWA</dd></div>
+            <div><dt>وضعیت</dt><dd>آمادهٔ انتشار</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <figure class="wd-cover">
+        <img src="assets/portfolio/an-store-cover.jpg" alt="کاور پروژهٔ A·N STORE؛ فروشگاه جم و آیتم بازی‌ها" width="1400" height="875">
+      </figure>
+    </section>
+
+    <section class="wd-section" id="overview">
+      <div class="wd-overview">
+        <article class="wd-block reveal">
+          <span class="wd-label">THE CHALLENGE</span>
+          <h2>فروش امن، بدون رمز اکانت</h2>
+          <p>
+            خرید یوسی و آیتم بازی معمولاً به اطلاعات حساب، واسطه‌های نامطمئن یا قیمت‌های غیرشفاف گره خورده است. کاربر باید مطمئن شود سفارش با آیدی ثبت می‌شود، قیمت با نرخ روز هم‌خوان است و پشتیبانی واقعی دارد.
+          </p>
+        </article>
+
+        <article class="wd-block reveal">
+          <span class="wd-label">THE SOLUTION</span>
+          <h2>یک فروشگاه چندبازی با بک‌اند واقعی</h2>
+          <p>
+            A·N STORE با بک‌اند Python و دیتابیس SQLite ساخته شده است. قیمت‌ها از نرخ دلار تنظیم‌شده در پنل ادمین محاسبه می‌شوند، سفارش با Player ID ثبت و با کد پیگیری می‌شود و پنل مدیریت سفارش‌ها، قیمت‌ها و چت پشتیبانی را کنترل می‌کند. اگر بک‌اند در دسترس نباشد، رابط به‌جای داده‌ی ساختگی، شفاف در حالت محلی کار می‌کند.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wd-section" id="features">
+      <div class="wd-head reveal">
+        <div>
+          <span class="section-kicker">WHAT IT DOES</span>
+          <h2>قابلیت‌های محصول</h2>
+        </div>
+        <p>هر بخش برای یک نیاز واقعی فروشگاه ساخته شده است؛ از انتخاب بازی تا تحویل و پیگیری.</p>
+      </div>
+
+      <div class="wd-features">
+        <article class="wd-feature reveal">
+          <span class="wd-feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M8 12h2M9 11v2M15 12h.01M17 14h.01"/></svg></span>
+          <h3>۱۶ بازی و سرویس</h3>
+          <p>از یوسی پابجی و جم موبایل لجندز تا کلش، کالاف، فری‌فایر، تلگرام و گیفت‌کارت.</p>
+        </article>
+
+        <article class="wd-feature reveal">
+          <span class="wd-feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.7 1.7-2.5 3-2.5s2.4.8 3 2.5M15 10h3M15 13h2"/></svg></span>
+          <h3>تحویل با Player ID</h3>
+          <p>سفارش فقط با آیدی بازیکن ثبت می‌شود؛ بدون نیاز به رمز یا دسترسی به اکانت.</p>
+        </article>
+
+        <article class="wd-feature reveal">
+          <span class="wd-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/><path d="m4 7 6-3 6 4 5-3"/></svg></span>
+          <h3>قیمت‌گذاری لحظه‌ای</h3>
+          <p>نرخ دلار از پنل ادمین خوانده می‌شود و قیمت هر بسته با حاشیهٔ سود مشخص محاسبه می‌شود.</p>
+        </article>
+
+        <article class="wd-feature reveal">
+          <span class="wd-feature-icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span>
+          <h3>پرداخت انعطاف‌پذیر</h3>
+          <p>درگاه بانکی (زرین‌پال / نوینوپای) و کارت‌به‌کارت دستی با تأیید ادمین.</p>
+        </article>
+
+        <article class="wd-feature reveal">
+          <span class="wd-feature-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8.5 11h5M11 8.5v5"/></svg></span>
+          <h3>پیگیری سفارش</h3>
+          <p>جست‌وجو با کد پیگیری و نمایش وضعیت واقعی سفارش از دیتابیس.</p>
+        </article>
+
+        <article class="wd-feature reveal">
+          <span class="wd-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>پنل مدیریت</h3>
+          <p>مدیریت سفارش‌ها، قیمت‌ها و محتوا با توکن ادمین و بدون دسترسی عمومی.</p>
+        </article>
+
+        <article class="wd-feature reveal">
+          <span class="wd-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4V5Z"/><path d="M8 9h8M8 12h5"/></svg></span>
+          <h3>پشتیبانی و اعلان</h3>
+          <p>چت مشترک کاربر و ادمین، اعلان تلگرام و پیامک اختیاری برای سفارش‌ها.</p>
+        </article>
+
+        <article class="wd-feature reveal">
+          <span class="wd-feature-icon"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 5h4M10.5 19h3"/></svg></span>
+          <h3>PWA و نصب روی موبایل</h3>
+          <p>قابل نصب روی گوشی، با کش دارایی‌ها و تجربهٔ سریع‌تر در بازدیدهای بعدی.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wd-section" id="gallery">
+      <div class="wd-head reveal">
+        <div>
+          <span class="section-kicker">INSIDE THE PRODUCT</span>
+          <h2>نگاهی به رابط واقعی</h2>
+        </div>
+        <p>تصاویر از نسخهٔ اجرایی محصول گرفته شده‌اند؛ نه ماکت طراحی.</p>
+      </div>
+
+      <div class="wd-gallery">
+        <figure class="wd-shot reveal">
+          <a href="assets/portfolio/gallery/an-home.jpg" target="_blank" rel="noopener">
+            <img src="assets/portfolio/gallery/an-home.jpg" alt="صفحهٔ اصلی A·N STORE با گرید بازی‌ها" width="1600" height="1000" loading="lazy">
+          </a>
+          <figcaption><span>صفحهٔ اصلی؛ گرید ۱۶ بازی و سرویس</span><span>01</span></figcaption>
+        </figure>
+
+        <figure class="wd-shot reveal">
+          <a href="assets/portfolio/gallery/an-game.jpg" target="_blank" rel="noopener">
+            <img src="assets/portfolio/gallery/an-game.jpg" alt="صفحهٔ یک بازی در A·N STORE با انتخاب بسته" width="1600" height="1000" loading="lazy">
+          </a>
+          <figcaption><span>صفحهٔ بازی؛ انتخاب بسته و پرداخت</span><span>02</span></figcaption>
+        </figure>
+
+        <figure class="wd-shot reveal">
+          <a href="assets/portfolio/gallery/an-tg.jpg" target="_blank" rel="noopener">
+            <img src="assets/portfolio/gallery/an-tg.jpg" alt="فروشگاه خدمات تلگرام در A·N STORE" width="1600" height="1000" loading="lazy">
+          </a>
+          <figcaption><span>فروشگاه تلگرام؛ استارز، پریمیوم و ربات</span><span>03</span></figcaption>
+        </figure>
+
+        <figure class="wd-shot reveal">
+          <a href="assets/portfolio/gallery/an-orders.jpg" target="_blank" rel="noopener">
+            <img src="assets/portfolio/gallery/an-orders.jpg" alt="صفحهٔ پیگیری سفارش‌های A·N STORE" width="1600" height="1000" loading="lazy">
+          </a>
+          <figcaption><span>پیگیری سفارش با کد و وضعیت واقعی</span><span>04</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wd-section" id="stack">
+      <div class="wd-bottom">
+        <div class="wd-panel reveal">
+          <h3>تکنولوژی‌ها</h3>
+          <div class="wd-stack">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>Python</span>
+            <span>SQLite</span>
+            <span>PWA</span>
+            <span>Zarinpal</span>
+            <span>Novinopay</span>
+            <span>Kavenegar</span>
+          </div>
+          <p class="wd-note">
+            بک‌اند بدون وابستگی سنگین و فقط با کتابخانهٔ استاندارد Python اجرا می‌شود؛ دیتابیس SQLite به‌صورت خودکار ساخته می‌شود و دیپلوی روی VPS ویندوز یا لینوکس مستند شده است.
+          </p>
+        </div>
+
+        <div class="wd-panel reveal">
+          <h3>در یک نگاه</h3>
+          <div class="wd-metrics">
+            <div class="wd-metric"><b>۱۶</b><span>بازی و سرویس</span></div>
+            <div class="wd-metric"><b>۵–۳۰</b><span>دقیقه تحویل</span></div>
+            <div class="wd-metric"><b>۲</b><span>حالت پرداخت</span></div>
+            <div class="wd-metric"><b>۰</b><span>نیاز به رمز اکانت</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wd-end">
+        <a class="wd-next" href="work-daneshyar.html">
+          <div>
+            <small>NEXT PROJECT</small>
+            <b>دانش‌یار</b>
+          </div>
+          <span>
+            اپلیکیشن آموزشی آفلاین
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <div class="wd-cta">
+          <h3>پروژهٔ مشابهی در ذهن دارید؟</h3>
+          <p>فروشگاه، پنل مدیریت، پرداخت و پیگیری سفارش را می‌توانیم متناسب با کسب‌وکار شما طراحی کنیم.</p>
+          <div class="wd-cta-actions">
+            <a class="primary-button" href="chat.html">
+              <span>گفتگو با AMORA</span>
+              <span class="button-orb">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+            <a class="text-button" href="portfolio.html">
+              بازگشت به نمونه کارها
+              <span class="text-button-line"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="index.html#home" aria-label="AMORA — بازگشت به صفحه اصلی">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span class="brand-text">AMORA</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="منوی پاورقی">
+        <a href="index.html#services">خدمات</a>
+        <a href="portfolio.html">نمونه کارها</a>
+        <a href="builder.html">سایت‌ساز</a>
+        <a href="index.html#process">فرایند</a>
+        <a href="index.html#about">درباره ما</a>
+        <a href="management.html">مدیریت</a>
+        <a href="chat.html">چت</a>
+      </nav>
+
+      <a class="back-top" href="#main" aria-label="بازگشت به بالای صفحه">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year">۱۴۰۵</span> AMORA — همه‌ی حقوق محفوظ است.</p>
+      <p class="footer-note">طراحی و توسعه با دقت</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

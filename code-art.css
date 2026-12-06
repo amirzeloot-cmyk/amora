@@ -1,0 +1,688 @@
+/* =========================================================
+   AMORA · code-art styles
+   The live editor windows used in the hero, the "why" bento,
+   the process section and the about console.
+   ========================================================= */
+
+/* The markup inside these hosts is only a pre-JS fallback.
+   Keep it invisible so a slow load never flashes skeleton bars,
+   but leave it visible if scripting is unavailable. */
+.js [data-code-art]:not([data-ca-ready="true"]) {
+  visibility: hidden;
+}
+
+/* The hero already carries a status card and an editor; the
+   third floating chip collided with the editor's title bar. */
+.chip-three {
+  display: none;
+}
+
+/* ---------- shared shell ---------- */
+
+.ca {
+  --ca-line: rgba(255, 255, 255, 0.055);
+  --ca-text: #c6ccdc;
+  --ca-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  direction: ltr;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(143, 116, 255, 0.11), transparent 56%),
+    radial-gradient(90% 80% at 0% 110%, rgba(201, 255, 79, 0.055), transparent 62%),
+    linear-gradient(160deg, rgba(15, 19, 30, 0.96), rgba(7, 9, 15, 0.985));
+  box-shadow:
+    0 26px 64px -34px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  color: var(--ca-text);
+  font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 11.5px;
+  line-height: 1.78;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ca::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 13%;
+  left: 13%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 255, 79, 0.45), rgba(143, 116, 255, 0.4), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- title bar ---------- */
+
+.ca-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.ca-traffic {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+}
+
+.ca-traffic i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #343b4d;
+}
+
+.ca-traffic i:nth-child(1) {
+  background: #ff6b6b;
+}
+
+.ca-traffic i:nth-child(2) {
+  background: #ffd166;
+}
+
+.ca-traffic i:nth-child(3) {
+  background: #c9ff4f;
+}
+
+.ca-file {
+  min-width: 0;
+  overflow: hidden;
+  color: #9aa3b6;
+  font-size: 9.5px;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ca--html .ca-file {
+  color: #a9c7ff;
+}
+
+.ca--js .ca-file {
+  color: #d3b8ff;
+}
+
+.ca--python .ca-file {
+  color: #a9e8ff;
+}
+
+.ca-live {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: #858da0;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  font-size: 8.5px;
+  letter-spacing: 0;
+}
+
+.ca-live i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c9ff4f;
+  box-shadow: 0 0 9px rgba(201, 255, 79, 0.8);
+}
+
+.ca-live-text {
+  direction: rtl;
+  white-space: nowrap;
+}
+
+.ca.is-done .ca-live i {
+  background: #7fefff;
+  box-shadow: 0 0 9px rgba(127, 239, 255, 0.8);
+}
+
+/* ---------- code body ---------- */
+
+.ca-body {
+  position: relative;
+  min-width: 0;
+}
+
+.ca-scroll {
+  position: relative;
+  padding: 8px 0;
+  overflow: hidden;
+}
+
+.ca-lines {
+  display: block;
+}
+
+.ca-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 1.78em;
+  padding: 0 11px 0 9px;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ca-line.is-active {
+  background: linear-gradient(90deg, rgba(201, 255, 79, 0.075), transparent 74%);
+  box-shadow: inset 2px 0 0 rgba(201, 255, 79, 0.45);
+}
+
+.ca-ln {
+  flex: none;
+  width: 1.55em;
+  color: #3e465a;
+  font-size: 0.9em;
+  text-align: right;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ca-line.is-active .ca-ln {
+  color: #c9ff4f;
+}
+
+.ca-src {
+  min-width: 0;
+  white-space: pre;
+}
+
+/* ---------- caret ---------- */
+
+.ca-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.16em;
+  background: #d8ff8a;
+  box-shadow: 0 0 8px rgba(201, 255, 79, 0.8);
+  animation: caBlink 1.08s steps(1, end) infinite;
+}
+
+.ca.is-done .ca-caret {
+  opacity: 0.7;
+}
+
+@keyframes caBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- tokens ---------- */
+
+.tok-text {
+  color: #c2c9da;
+}
+
+.tok-comment {
+  color: #5b6579;
+  font-style: italic;
+}
+
+.tok-tag {
+  color: #8fb7ff;
+}
+
+.tok-attr {
+  color: #c7a6ff;
+}
+
+.tok-str {
+  color: #c9ff8a;
+}
+
+.tok-punc {
+  color: #6c7a93;
+}
+
+.tok-kw {
+  color: #c792ea;
+}
+
+.tok-fn {
+  color: #7fefff;
+}
+
+.tok-num {
+  color: #ffc978;
+}
+
+.tok-bool {
+  color: #ffb3c8;
+}
+
+.tok-prop {
+  color: #7fefff;
+}
+
+.tok-sel {
+  color: #ffd479;
+}
+
+.tok-var {
+  color: #c9ff8a;
+}
+
+/* ---------- hero variant ---------- */
+
+.float-code {
+  display: block !important;
+  width: clamp(238px, 21vw, 282px);
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 18px;
+  background: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  animation: none !important;
+}
+
+.float-code .ca {
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(143, 116, 255, 0.13), transparent 58%),
+    linear-gradient(160deg, rgba(14, 18, 29, 0.94), rgba(6, 8, 14, 0.97));
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+  font-size: 9.6px;
+  line-height: 1.8;
+  box-shadow:
+    0 30px 60px -26px rgba(0, 0, 0, 0.98),
+    0 0 0 1px rgba(201, 255, 79, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.float-code .ca-bar {
+  gap: 8px;
+  padding: 7px 9px;
+}
+
+.float-code .ca-file,
+.float-code .ca-live {
+  font-size: 8.5px;
+}
+
+.float-code .ca-line {
+  gap: 7px;
+  padding: 0 9px;
+}
+
+.float-code .ca-ln {
+  width: 1.35em;
+}
+
+.float-code .ca-scroll {
+  padding: 7px 0;
+}
+
+/* thin compile bar */
+
+.ca-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.055);
+  pointer-events: none;
+}
+
+.ca-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #8f74ff, #7fefff 55%, #c9ff4f);
+  box-shadow: 0 0 12px rgba(201, 255, 79, 0.55);
+  transition: transform 0.16s linear;
+}
+
+/* ---------- "why" variant ---------- */
+
+.why-code {
+  display: block;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  box-shadow: none;
+}
+
+.why-code::after {
+  display: none;
+}
+
+.why-code .ca {
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(143, 116, 255, 0.12), transparent 58%),
+    radial-gradient(90% 80% at 0% 110%, rgba(201, 255, 79, 0.06), transparent 62%),
+    linear-gradient(160deg, rgba(13, 17, 27, 0.97), rgba(6, 8, 14, 0.99));
+  box-shadow:
+    0 30px 70px -38px rgba(0, 0, 0, 0.98),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.ca-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px 11px;
+}
+
+.ca-test {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 999px;
+  background: rgba(201, 255, 79, 0.045);
+  color: #aab1c0;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  font-size: 8.5px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.45s var(--ca-ease);
+}
+
+.ca-test i {
+  color: #c9ff4f;
+  font-style: normal;
+  font-size: 9px;
+}
+
+.ca.is-done .ca-test {
+  opacity: 1;
+  transform: none;
+}
+
+.ca.is-done .ca-test:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.ca.is-done .ca-test:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+/* ---------- process / deploy variant ---------- */
+
+.process-terminal {
+  width: 100%;
+  max-width: 1180px;
+  margin: clamp(28px, 4vw, 46px) auto 0;
+}
+
+.process-terminal:empty {
+  display: none;
+}
+
+.ca--deploy {
+  border-radius: 24px;
+  font-size: 12px;
+  box-shadow:
+    0 40px 96px -46px rgba(0, 0, 0, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+}
+
+.ca--deploy .ca-bar {
+  padding: 10px 14px;
+}
+
+.ca-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  min-width: 0;
+}
+
+.ca-pane {
+  min-width: 0;
+}
+
+.ca-pane--code .ca-scroll {
+  padding: 10px 0;
+}
+
+.ca-pane--log {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 13px 13px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.ca-log-head {
+  color: #6f788b;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+}
+
+.ca-log {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ca-log li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #8f97a8;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  font-size: 9.5px;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.4s var(--ca-ease);
+}
+
+.ca-log li.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.ca-log b {
+  color: #c9ff4f;
+  font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+}
+
+.ca-log li:last-child b {
+  color: #7fefff;
+}
+
+/* ---------- about console: micro CSS line ---------- */
+
+.console-foot {
+  direction: rtl;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.console-code {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.ca--micro {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #8f97a8;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.ca--micro::before {
+  display: none;
+}
+
+.ca-micro-label {
+  flex: none;
+  color: #687083;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+}
+
+.ca--micro .ca-body {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.ca--micro .ca-scroll {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ca--micro .ca-line {
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.ca--micro .ca-src {
+  font-size: 10px;
+}
+
+.ca-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  background: var(--ca-swatch, transparent);
+  opacity: 0.3;
+  transform: scale(0.82);
+  transition:
+    opacity 0.4s ease,
+    transform 0.45s var(--ca-ease),
+    background 0.4s ease;
+}
+
+.ca.is-done .ca-swatch {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- responsive ---------- */
+
+/* On tablets the hero stage stacks under the copy, which puts the
+   floating editor in the same corner as the assistant dock. The
+   editor steps aside there; "why", process and console keep the
+   live-code story going on those widths. */
+@media (max-width: 900px) {
+  .float-code {
+    display: none !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .ca-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ca-pane--log {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 0;
+  }
+
+  .ca-log {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  .ca--deploy {
+    font-size: 10.5px;
+  }
+
+  .ca--deploy .ca-ln {
+    width: 1.4em;
+  }
+
+  .why-code .ca {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ca-log {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ca--deploy {
+    font-size: 9.8px;
+  }
+
+  .ca--deploy .ca-bar {
+    padding: 8px 11px;
+  }
+
+  .ca--deploy .ca-live {
+    display: none;
+  }
+
+  .why-code .ca {
+    font-size: 10px;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-caret {
+    animation: none;
+    opacity: 1;
+  }
+
+  .ca-line,
+  .ca-test,
+  .ca-log li,
+  .ca-swatch,
+  .ca-progress i {
+    transition: none;
+  }
+}

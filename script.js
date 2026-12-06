@@ -66,7 +66,10 @@ if (nav && menuToggle) {
 /* ---------- active section ---------- */
 
 const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
+  .map((link) => {
+    const href = link.getAttribute("href");
+    return href && href.startsWith("#") ? document.querySelector(href) : null;
+  })
   .filter(Boolean);
 
 if ("IntersectionObserver" in window && sections.length) {
@@ -152,6 +155,49 @@ if (robotStage && !reduceMotion.matches) {
     robotStage.style.setProperty("--tilt-x", "0deg");
     robotStage.style.setProperty("--tilt-y", "0deg");
   });
+}
+
+/* ---------- pointer spotlight ---------- */
+
+const spotlightTargets = [document.querySelector(".hero"), document.querySelector(".mp-hero")].filter(Boolean);
+
+if (spotlightTargets.length && !reduceMotion.matches) {
+  let spotlightQueued = false;
+  let spotlightTarget = null;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  const paintSpotlight = () => {
+    spotlightQueued = false;
+    if (!spotlightTarget) return;
+
+    const bounds = spotlightTarget.getBoundingClientRect();
+    spotlightTarget.style.setProperty("--hx", `${pointerX - bounds.left}px`);
+    spotlightTarget.style.setProperty("--hy", `${pointerY - bounds.top}px`);
+  };
+
+  window.addEventListener("pointermove", (event) => {
+    for (const target of spotlightTargets) {
+      const bounds = target.getBoundingClientRect();
+      if (
+        event.clientX >= bounds.left &&
+        event.clientX <= bounds.right &&
+        event.clientY >= bounds.top &&
+        event.clientY <= bounds.bottom
+      ) {
+        spotlightTarget = target;
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+
+        if (!spotlightQueued) {
+          spotlightQueued = true;
+          requestAnimationFrame(paintSpotlight);
+        }
+
+        return;
+      }
+    }
+  }, { passive: true });
 }
 
 /* ---------- service cards: spotlight + subtle tilt ---------- */

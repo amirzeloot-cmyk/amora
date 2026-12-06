@@ -133,7 +133,9 @@
     "#home": "این بخش معرفی AMORA است؛ تیمی که ایده‌ی کسب‌وکارت را به وب‌سایت، اپلیکیشن و نرم‌افزار تبدیل می‌کند.",
     "#services": "خدمات ما: طراحی وب و اپلیکیشن، توسعه نرم‌افزار سفارشی، مشاوره فناوری و پشتیبانی و نگهداری.",
     "#process": "فرایند کار: کشف و تحلیل، طراحی تجربه، توسعه و تست، و در پایان تحویل و پشتیبانی.",
-    "#about": "درباره AMORA: تمرکز روی کیفیت، شفافیت و ساختن محصولاتی که سال‌ها کار می‌کنند."
+    "#about": "درباره AMORA: تمرکز روی کیفیت، شفافیت و ساختن محصولاتی که سال‌ها کار می‌کنند.",
+    "#management": "بخش مدیریت AMORA؛ معرفی امیر علی ابراهیم زاده و مسئولیت هدایت کیفیت، هماهنگی پروژه‌ها و مسیر همکاری‌های تیم.",
+    "#employees": "بخش اعضای تیم AMORA؛ جایی که در ادامه، کارکنان همراه با نام، سمت و معرفی کوتاه هرکدام نمایش داده می‌شوند."
   };
 
   const TIPS = [
@@ -146,7 +148,9 @@
     "طراحی این سایت اختصاصی است؛ هیچ قالب آماده‌ای استفاده نشده.",
     "فونت فارسی سایت «وزیرمتن» است؛ خوانایی‌اش را حس می‌کنی؟",
     "روی ربات بزرگ بخش خانه هم کلیک کن؛ او نسخه‌ی اولیه‌ی من است.",
-    "با کلید Tab هم می‌توانی در سایت حرکت کنی؛ همه‌چیز برای کیبورد آماده است."
+    "با کلید Tab هم می‌توانی در سایت حرکت کنی؛ همه‌چیز برای کیبورد آماده است.",
+    "بخش «مدیریت» را ببین؛ امیر علی ابراهیم زاده مسئول هدایت بخش مدیریتی AMORA است.",
+    "در صفحهٔ مدیریت، عکس و معرفی مدیر کنار هم قرار گرفته‌اند تا تیم AMORA را بهتر بشناسیم."
   ];
 
   /* ---------------- helpers ---------------- */
@@ -168,8 +172,28 @@
     const menuButton = target.closest(".menu-toggle");
     if (menuButton) {
       return menuButton.getAttribute("aria-expanded") === "true"
-        ? "منو باز شد؛ از اینجا بین خانه، خدمات، فرایند و درباره ما جابه‌جا شو."
+        ? "منو باز شد؛ از اینجا بین خانه، خدمات، فرایند، درباره ما و بخش مدیریت جابه‌جا شو."
         : "منو بسته شد. هر وقت خواستی دوباره بازش کن.";
+    }
+
+    if (target.closest(".management-portrait")) {
+      return "این تصویر امیر علی ابراهیم زاده، مسئول بخش مدیریت AMORA است؛ او کیفیت، هماهنگی پروژه‌ها و ارتباط شفاف تیم را هدایت می‌کند.";
+    }
+
+    if (target.closest(".management-bio")) {
+      return "امیر علی ابراهیم زاده بخش مدیریت AMORA را بر عهده دارد و با دقت و نظم، مسیر پروژه‌ها و همکاری‌های تیم را هدایت می‌کند.";
+    }
+
+    if (target.closest(".employee-empty-state")) {
+      return "این بخش در انتظار معرفی اعضای تیم است؛ نام، سمت و توضیح هر کارمند در نسخه‌های بعدی به‌صورت حرفه‌ای نمایش داده می‌شود.";
+    }
+
+    if (target.closest("#employees")) {
+      return "بخش اعضای تیم AMORA؛ در این قسمت کارکنان آینده کنار نام و نقش خود معرفی خواهند شد.";
+    }
+
+    if (target.closest("#management")) {
+      return SECTION_HINTS["#management"];
     }
 
     if (target.closest("#robot-stage")) {
@@ -238,7 +262,7 @@
         return "این پاورقی است؛ از لینک‌هایش می‌توانی سریع بین بخش‌های سایت جابه‌جا شوی.";
       }
       if (section.tagName === "HEADER") {
-        return "منوی بالا؛ با آن بین خانه، خدمات، فرایند و درباره ما جابه‌جا می‌شوی.";
+        return "منوی بالا؛ با آن بین خانه، خدمات، فرایند، درباره ما و مدیریت جابه‌جا می‌شوی.";
       }
       if (section.classList.contains("ticker")) {
         return "این نوار متحرک، خدمات اصلی ما را نشان می‌دهد.";
@@ -555,17 +579,44 @@
 
   /* ---------------- greeting ---------------- */
 
-  setTimeout(() => {
-    if (interacted) return;
+  /* The greeting waits until the visitor starts exploring the page
+     when a live hero editor is on screen — opening it there would
+     cover the code window. Other pages greet right away. */
+  let greeted = false;
+
+  const greet = () => {
+    if (interacted || greeted) return;
+    greeted = true;
+    window.removeEventListener("scroll", onFirstScroll);
     setMood("wave", 1000);
     show(
       "سلام! من آرمو هستم، دستیار این سایت. هر جای صفحه کلیک کنی، همان بخش را برایت توضیح می‌دهم.",
       { speak: false }
     );
-  }, 1600);
+  };
+
+  const scrollGate = () => Math.max(220, window.innerHeight * 0.5);
+
+  const onFirstScroll = () => {
+    if (window.scrollY < scrollGate()) return;
+    greet();
+  };
+
+  const heroEditor = document.querySelector(".float-code");
+  const heroEditorVisible =
+    heroEditor && getComputedStyle(heroEditor).display !== "none";
+
+  if (heroEditorVisible) {
+    window.addEventListener("scroll", onFirstScroll, { passive: true });
+    setTimeout(() => {
+      if (window.scrollY >= scrollGate()) greet();
+    }, 2400);
+  } else {
+    setTimeout(greet, 1600);
+  }
 
   setTimeout(() => {
-    if (interacted) return;
+    if (interacted || !greeted) return;
     show("نکته: روی کارت‌های خدمات یا بخش «فرایند» کلیک کن؛ من توضیح می‌دهم.", { speak: false });
   }, 17000);
 
